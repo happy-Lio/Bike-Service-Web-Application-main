@@ -1,0 +1,65 @@
+<div class="container" style="background-color: rgb(203, 243, 230); border-radius: 5px;
+            padding: 30px;">
+
+            <div class="row"><br>
+
+                <div class="col-md-5 wow slideInLeft" data-wow-duration="1s" data-wow-delay="1s"
+                    style="color: black; font-weight: 500;font-size: 15px;">
+                    <p style="text-align: justify;font-size: 20px;">Contact us and we'll get back to you within 24
+                        hours.</p>
+                    <p style="text-align: justify;font-size: 20px;"><span class="glyphicon glyphicon-map-marker"
+                            style="color: #009688;"></span> Bengaluru, Karnataka</p>
+                    <p style="text-align: justify;font-size: 20px;"><span class="glyphicon glyphicon-phone"
+                            style="color: #009688;"></span> +91 971551XXXX</p>
+                    <p style="text-align: justify;font-size: 20px;"><span class="glyphicon glyphicon-envelope"
+                            style="color: #009688;"></span> ashhMotorworkz@gmail.com</p>
+                    <h3>Opening hours</h3>
+                    <p><i class="fa fa-clock-o" style="margin-right: 5px; color: #009688;font-size: 22px;"></i>Monday to
+                        Friday - 9am to 9pm</p>
+                    <p><i class="fa fa-clock-o" style="margin-right: 5px; color: #009688;font-size: 22px;"></i>Saturday
+                        to Sunday - 8am to 11pm</p>
+                </div>
+
+                <div class="col-md-7 wow slideInRight" data-wow-duration="1s" data-wow-delay="1s">
+                    <form class="form-horizontal" name="contactForm" onsubmit="return validateForm()" action="#"
+                        method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input class="form-control" name="fname" placeholder="Name" type="text">
+                                <div class="error" style="color: #009688;" id="fnameErr"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <input class="form-control" id="email" name="email" placeholder="Email" type="email">
+                                <div class="error" style="color:#009688;" id="emailErr"></div>
+                            </div>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input class="form-control" name="mobile" placeholder="Contact No" type="text">
+                                <div class="error" id="mobileErr" style="color: #009688;"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <input class="form-control" id="bdate" name="bdate" placeholder="" type="date">
+                            </div>
+                        </div><br>
+                        <select name="status" class="form-control">
+                            <option value="0">Select required services.</option>
+                            <option value="Pending">Oil Change</option>
+                            <option value="Delivery">Water wash</option>
+                            <option value="Completed">General service</option>
+                        </select>
+                        <div class="error" style="color: #009688;" id="statusErr"></div>
+                        <br>
+
+                        <textarea class="form-control" id="comments" name="comments" placeholder="Comment"
+                            rows="3"></textarea><br><br>
+                        <button type="submit" class="form-btn"
+                            style=" background: #66ffff; border: black 1px solid; width: 250px;height: 40px;border-radius: 5px;"><span></span><b>Submit</b></button>
+                        <br>
+
+
+
+                    </form>
+                </div>
+
+            </div><br>

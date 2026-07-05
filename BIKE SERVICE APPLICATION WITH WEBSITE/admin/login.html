@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<!-- title -->
+	<title>Admin</title>
+	<!-- css -->
+	<link rel="stylesheet" href="css/style2.css">
+	<link rel="stylesheet" href="https://icons8.com">
+	<style>
+		:root {
+			--main-color: #e50914;
+		}
+
+		input[type=text],
+		input[type=password] {
+			width: 18%;
+			padding: 12px 20px;
+			margin: 10px 1% 0px;
+			box-sizing: border-box;
+			border: 2px solid red;
+			border-radius: 4px;
+		}
+
+		h1 {
+			font-size: .8rem;
+			padding: .5rem 1rem;
+			margin: 10px 45% 0px;
+		}
+
+		button {
+			background: var(--main-color);
+			border-radius: 10px;
+			color: #fff;
+			font-size: .8rem;
+			padding: .5rem 1rem;
+			border: 1px solid var(--main-color);
+			margin: 10px 43% 0px;
+			cursor: pointer;
+		}
+
+		/* Style for the error message */
+		#error-message {
+			color: red;
+			font-weight: bold;
+			text-align: center;
+			margin-top: 10px;
+			display: none;
+		}
+	</style>
+</head>
+
+<body>
+	<!-- admin login form starts here -->
+	<div class="card">
+		<div class="card-header">
+			<h1><b>ADMIN PANEL</b></h1>
+		</div>
+		<div class="cards-body">
+			<!-- Added an ID to the form for JavaScript to target -->
+			<form id="loginForm" action="dashboard.html" method="POST">
+				<!-- Name Input -->
+				<span style="font-size:30px; padding-left:40%;" class="las la-envelope-open-text"></span>
+				<input type="text" id="adminName" name="name" placeholder="Name" required><br>
+
+				<!-- Password Input -->
+				<span style="font-size:30px; padding-left:40%;" class="las la-lock"></span>
+				<input type="password" id="adminPassword" name="password" placeholder="Password" required><br>
+
+				<!-- Error message placeholder -->
+				<div id="error-message">Invalid Name or Password!</div>
+
+				<!-- Submit Button -->
+				<button type="submit">Login</button>
+			</form>
+		</div>
+	</div>
+
+	<script>
+		document.getElementById('loginForm').addEventListener('submit', function (event) {
+			// 1. Stop the form from automatically redirecting
+			event.preventDefault();
+
+			// 2. Define the allowed admin accounts (Name and Password pairs)
+			const allowedAdmins = [
+				{ name: "tejas", password: "admin1" },
+				{ name: "prashanth", password: "admin2" }
+			];
+
+			// 3. Get what the user typed
+			const enteredName = document.getElementById('adminName').value;
+			const enteredPassword = document.getElementById('adminPassword').value;
+			const errorMessage = document.getElementById('error-message');
+
+			// 4. Check if the entered details match any account in our list
+			const isValidUser = allowedAdmins.some(user =>
+				user.name === enteredName && user.password === enteredPassword
+			);
+
+			if (isValidUser) {
+				// Success: Send them to the dashboard
+				errorMessage.style.display = "none";
+				window.location.href = "dashboard.html";
+			} else {
+				// Failure: Show error message
+				errorMessage.style.display = "block";
+			}
+		});
+	</script>
+</body>
+
+</html>

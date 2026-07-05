@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- Title -->
+    <title>Admin - Customers Directory</title>
+
+    <!-- Unified Dashboard CSS System Paths -->
+    <link rel="stylesheet" href="/css/style2.css">
+    <link rel="stylesheet" href="/admin/css/style2.css">
+
+    <!-- FIXED: Replaced the broken link with the real Line Awesome CSS CDN link -->
+    <link rel="stylesheet" href="https://icons8.com">
+</head>
+
+<body>
+    <input type="checkbox" id="nav-toggle">
+
+    <!-- Sidebar structural layout panel -->
+    <div class="sidebar">
+        <!-- Aligned exactly to match the dashboard branding line without any breaks -->
+        <div class="sidebar-brand">
+            <h2><span class="lab la-accusoft"></span><span>BIKE WORK<br> SHOP</span></h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="dashboard.html"><span class="las la-igloo"></span><span>DASHBOARD</span></a></li>
+                <li><a href="/admin/customer.html" class="active"><span class="las la-users"></span><span>CUSTOMERS</span></a></li>
+                <li><a href="/admin/pending.html"><span class="las la-clipboard-list"></span><span>PENDING</span></a></li>
+                <li><a href="/admin/delivery.html"><span class="las la-shopping-bag"></span><span>DELIVERY</span></a></li>
+                <li><a href="/admin/completed.html"><span class="las la-receipt"></span><span>COMPLETED</span></a></li>
+                <li><a href="/logout"><span class="las la-sign-out-alt"></span><span>LOGOUT</span></a></li>
+            </ul>
+        </div>
+    </div> <!-- FIXED: Container cleanly closed right here before main content begins -->
+
+    <!-- Main interface panel section container -->
+    <div class="main-content">
+
+        <!-- Header component configuration layout -->
+       <header>
+            <h2>
+                <label for="nav-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                Dashboard
+            </h2>
+
+            <div class="user-wrapper">
+                <img src="images/universe cat.jpg" width="30px" height="30px" alt="">
+                <div>
+                    <h4>IDK BRO</h4>
+                    <small>Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main customer table display body grid matching your dashboard layout exactly -->
+        <main>
+            <div class="projects">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Customers Records</h3>
+                        <button><a href="add_customer.html" style="color:white;"> ADD <span class="las la-arrow-right"></span></a></button>
+                    </div>
+                    
+                    <div class="cards-body">
+                        <div class="table-responsiv">
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <td>SI.NO</td>
+                                        <td>Cus ID</td>
+                                        <td>Name</td>
+                                        <td>Email</td>
+                                        <td>Contact </td>
+                                        <td>Service</td>
+                                        <td>Booked Date</td>
+                                        <td>Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- DYNAMIC_ROWS_PLACEHOLDER -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Live Status Options & Removal Controller Script Module -->
+    <script>
+        function handleAction(selectElement, customerId) {
+            const chosenValue = selectElement.value;
+
+            if (chosenValue === "Delete") {
+                if (confirm("Are you sure you want to permanently remove this customer registration record?")) {
+                    fetch(`/api/delete-customer/${customerId}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) window.location.reload();
+                    });
+                } else {
+                    window.location.reload();
+                }
+            } else {
+                fetch(`/api/update-status/${customerId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: chosenValue })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.success) alert("Could not update status fields.");
+                })
+                .catch(err => console.error("Communication failure:", err));
+            }
+        }
+    </script>
+</body>
+
+</html>

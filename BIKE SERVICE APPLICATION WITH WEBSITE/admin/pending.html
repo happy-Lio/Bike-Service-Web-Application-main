@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width =device-width, initial-scale =1,maximum-scale=1">
+    <!-- Title -->
+    <title>Admin - Pending Records</title>
+    <!-- css System Paths -->
+    <link rel="stylesheet" href="/css/style2.css">
+    <link rel="stylesheet" href="/admin/css/style2.css">
+
+    <link rel="stylesheet" href="https://icons8.com">
+</head>
+
+<body>
+    <input type="checkbox" id="nav-toggle">
+    <!-- sidebar starts here -->
+    <div class="sidebar">
+        <!-- sidebar title-->
+        <div class="sidebar-brand">
+            <!-- RESTORED: Your original heading text structure with the line break -->
+            <h2><span class="lab la-accusoft"></span><span>BIKE WORK<br> SHOP</span></h2>
+        </div>
+        <!-- sidebar menu's -->
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="dashboard.html"><span class="las la-igloo"></span>
+                        <span>DASHBOARD</span></a>
+                </li>
+                <li>
+                    <a href="/admin/customer.html"><span class="las la-users"></span>
+                        <span>CUSTOMERS</span></a>
+                </li>
+                <li>
+                    <a href="/admin/pending.html" class="active"><span class="las la-clipboard-list"></span>
+                        <span>PENDING</span></a>
+                </li>
+                <li>
+                    <a href="/admin/delivery.html"><span class="las la-shopping-bag"></span>
+                        <span>DELIVERY</span></a>
+                </li>
+                <li>
+                    <a href="/admin/completed.html"><span class="las la-receipt"></span>
+                        <span>COMPLETED</span></a>
+                </li>
+                <li>
+                    <a href="/logout"><span class="las la-sign-out-alt"></span>
+                        <span>LOGOUT</span></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- sidebar ends here -->
+
+    <div class="main-content">
+        <!-- header starts here -->
+        <header>
+            <h2>
+                <label for="nav-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                Dashboard
+            </h2>
+
+            <div class="user-wrapper">
+                <!-- RESTORED: Your original profile credentials -->
+                <img src="images/universe cat.jpg" width="30px" height="30px" alt="Lisha Profile">
+                <div>
+                    <h4>IDK BRO</h4>
+                    <small> Admin</small>
+                </div>
+            </div>
+        </header>
+        <!-- header ends here -->
+
+        <!-- main-contents starts here -->
+        <main>
+            <div class="projects">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pending Records</h3>
+                    </div>
+                    <div class="cards-body">
+                        <div class="table-responsiv">
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <td>SI.NO</td>
+                                        <td>Cus ID</td>
+                                        <td>Name</td>
+                                        <td>Email</td>
+                                        <td>Contact </td>
+                                        <td>Service</td>
+                                        <td>Status</td>
+                                        <td>Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- DYNAMIC_ROWS_PLACEHOLDER -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- main-contents ends here -->
+    </div>
+
+    <!-- Inside the script tag at the bottom of admin/pending.html, replace with this: -->
+    <script>
+        function deletePendingForm(customerId) {
+            if (confirm("Are you sure you want to permanently delete this customer's service form?")) {
+                fetch(`/api/delete-customer/${customerId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Reload current view to instantly refresh sqlite data rows
+                            window.location.reload();
+                        } else {
+                            alert("Error: " + (data.message || "Unable to remove customer form."));
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Network connection failure:", err);
+                        alert("Failed to reach out to the backend server.");
+                    });
+            }
+        }
+    </script>
+    <script>
+        function finishService(customerId) {
+            if (confirm("Mark this bike service as finished and send it to delivery?")) {
+                fetch(`/api/update-status/${customerId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: 'Completed' })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.reload();
+                    } else {
+                        alert("Error updating workflow status.");
+                    }
+                })
+                .catch(err => console.error("Communication failure:", err));
+            }
+        }
+
+        function deletePendingForm(customerId) {
+            if (confirm("Are you sure you want to permanently delete this customer's service form?")) {
+                fetch(`/api/delete-customer/${customerId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        } else {
+                            alert("Error: " + (data.message || "Unable to remove customer form."));
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Network connection failure:", err);
+                        alert("Failed to reach out to the backend server.");
+                    });
+            }
+        }
+    </script>
+
+</body>
+
+</html>

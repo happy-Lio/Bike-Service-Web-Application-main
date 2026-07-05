@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width =device-width, initial-scale =1,maximum-scale=1">
+		<!-- Title -->
+        <title>Admin - Add Customer</title>
+		<!--Css link-->
+        <link rel="stylesheet" href="/css/style2.css">
+        <link rel="stylesheet" href="/admin/css/style2.css">
+        
+        <link rel="stylesheet" href="https://icons8.com">
+		 <style> 
+			input[type=text] {
+			  width: 50%;
+			  padding: 12px 20px;
+			  margin: 10px 1% 0px ;
+			  box-sizing: border-box;
+			  border: 2px solid red;
+			  border-radius: 4px;
+			}
+			
+			input[type=date] {
+			  width: 50%;
+			  padding: 12px 20px;
+			  margin: 10px 1% 0px ;
+			  box-sizing: border-box;
+			  border: 2px solid red;
+			  border-radius: 4px;
+			}
+
+			select {
+				width: 50%;
+				padding: 12px 20px;
+				margin: 10px 1% 0px ;
+				box-sizing: border-box;
+				border: 2px solid red;
+				border-radius: 4px;
+				background-color: white;
+				font-size: 14px;
+			}
+			
+			button{
+				background: var(--main-color);
+				border-radius: 10px;
+				color: #fff;
+				font-size: .8rem;
+				padding: .5rem 1rem;
+				border: 1px solid var(--main-color);
+				margin: 10px 35% 0px ;
+				cursor: pointer;
+			}
+			
+			.qwerty{
+				 margin: 0px 35% 0px ;
+			}
+		</style>
+			
+    </head>
+    <body>
+        <input type="checkbox" id="nav-toggle">
+		
+		<!--sidebar starts here-->
+        <div class="sidebar">
+			<!--sidebar title-->
+            <div class="sidebar-brand">
+                <h2><span class="lab la-accusoft"></span><span>BIKE WORK SHOP</span></h2>
+            </div>
+			<!--sidebar menu-->
+            <div class="sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" ><span class="las la-igloo"></span>
+                            <span>DASHBOARD</span></a>
+                    </li>
+                    <li>
+                        <a href="/admin/customer.html" class="active"><span class="las la-users"></span>
+                            <span>CUSTOMERS</span></a>
+                    </li>
+                    <li>
+                        <a href="/admin/pending.html" ><span class="las la-clipboard-list"></span>
+                            <span>PENDING</span></a>
+                    </li>
+					<li>
+                        <a href="/admin/delivery.html" ><span class="las la-shopping-bag"></span>
+                            <span>DELIVERY</span></a>
+                    </li>
+					<li>
+                        <a href="/admin/completed.html"><span class="las la-receipt"></span>
+                            <span>COMPLETED</span></a>
+                    </li>
+                    <li>
+                        <a href="/logout"><span class="las la-sign-out-alt"></span>
+                            <span>LOGOUT</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+		<!--sidebar ends here-->
+
+		<!--header starts here-->
+        <div class="main-content">
+            <header>
+                <h2>
+                    <label for="nav-toggle">
+                        <span class="las la-bars"></span>
+                    </label>
+                    Dashboard
+                </h2>
+
+                <div class="user-wrapper">
+                    <img src="images/universe cat.jpg" width="30px" height="30px" alt="">
+                    <div>
+                        <h4>IDK BRO</h4>
+                        <small>Admin</small>
+                    </div>
+                </div>
+                
+            </header>
+			<!--header ends here-->
+			
+			<!--main contents starts here-->
+            <main>
+                 <div class="projects">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Add Customers Record</h3>
+                             </div>
+                            <div class="cards-body">
+                               <form id="addCustomerForm" onsubmit="submitCustomer(event)">
+									<span style="font-size:30px; padding-left:15%;" class="las la-user-circle"></span><input type="text" name="fname" placeholder="Name" required><br>
+									<span style="font-size:30px; padding-left:15%;" class="las la-envelope-open-text"></span><input type="text" name="email" placeholder="Email" required><br>
+									<span style="font-size:30px; padding-left:15%;" class="las la-phone-volume"></span><input type="text" name="contact" placeholder="Contact Number" required><br>
+									
+                                    <!-- FIXED: Replaced the standard text input element with a clean 3-option dropdown configuration selection menu -->
+                                    <span style="font-size:30px; padding-left:15%;" class="las la-caret-square-down"></span>
+                                    <select name="service" required>
+                                        <option value="" disabled selected hidden>Choose Service Type</option>
+                                        <option value="General Service">General Service</option>
+                                        <option value="Water Wash">Water Wash</option>
+                                        <option value="Oil Change">Oil Change</option>
+                                    </select><br>
+
+									<span style="font-size:30px; padding-left:15%;" class="las la-calendar"></span><input type="date" name="bdate" required><br><br>
+									
+									<button type="submit" style="color:white;">Submit <span class="las la-arrow-right"></span></button>
+								</form><br><br>    
+                            </div>
+                        </div>
+
+                    </div>
+            </main>
+			<!--main contents ends here-->
+        </div>
+
+        <!-- AJAX Form submission logic modules -->
+        <script>
+            function submitCustomer(event) {
+                event.preventDefault();
+                
+                const form = document.getElementById('addCustomerForm');
+                const formData = new FormData(form);
+                
+                const payload = new URLSearchParams();
+                payload.append('name', formData.get('fname'));
+                payload.append('email', formData.get('email'));
+                payload.append('contact', formData.get('contact'));
+                payload.append('service', formData.get('service')); // Captures the dropdown choice perfectly
+                
+                const targetDate = new Date(formData.get('bdate'));
+                const formattedDate = !isNaN(targetDate) ? targetDate.toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB');
+                payload.append('booked_date', formattedDate);
+
+                fetch('/api/add-booking', {
+                    method: 'POST',
+                    body: payload
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Registration successful! Generated Customer ID: ${data.cus_id}`);
+                        window.location.href = '/admin/customer.html';
+                    } else {
+                        alert("Database error: " + data.message);
+                    }
+                })
+                .catch(err => {
+                    console.error("Transmission error encountered:", err);
+                    alert("Unable to establish communication stream with the local engine system.");
+                });
+            }
+        </script>
+    </body>
+</html>
